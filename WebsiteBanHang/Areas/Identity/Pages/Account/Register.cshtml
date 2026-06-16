@@ -1,0 +1,71 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container-fluid p-0 my-5 shadow rounded-3 overflow-hidden bg-white" style="max-width: 1100px; min-height: 650px;">
+    <div class="row g-0 min-vh-100" style="min-height: 650px !important;">
+        
+        <div class="col-md-5 d-flex align-items-center bg-white px-5 py-4">
+            <div class="w-100">
+                <h2 class="fw-bold text-dark mb-2" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Create an Account</h2>
+                <p class="text-muted small mb-4">Đăng ký tài khoản mới để bắt đầu quản lý hệ thống bán hàng của bạn.</p>
+                
+                <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3" role="alert"></div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Input.Email" class="form-label text-secondary small fw-bold">Email Address</label>
+                        <input asp-for="Input.Email" class="form-control py-2 text-dark border-secondary-subtle" autocomplete="username" aria-required="true" placeholder="name@example.com" style="border-radius: 4px;" />
+                        <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Input.Password" class="form-label text-secondary small fw-bold">Password</label>
+                        <input asp-for="Input.Password" class="form-control py-2 text-dark border-secondary-subtle" autocomplete="new-password" aria-required="true" placeholder="Enter Password" style="border-radius: 4px;" />
+                        <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Input.ConfirmPassword" class="form-label text-secondary small fw-bold">Confirm Password</label>
+                        <input asp-for="Input.ConfirmPassword" class="form-control py-2 text-dark border-secondary-subtle" autocomplete="new-password" aria-required="true" placeholder="Repeat Password" style="border-radius: 4px;" />
+                        <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+                    </div>
+                    
+                    <button id="registerSubmit" type="submit" class="btn text-white w-100 py-2.5 fw-bold shadow-sm rounded-1 text-uppercase" style="background-color: #e67e22; border: none; letter-spacing: 0.5px; font-size: 0.95rem;">
+                        Register
+                    </button>
+                </form>
+
+                <div class="text-center mt-4">
+                    <span class="text-muted small">Đã có tài khoản quản trị? </span>
+                    <a asp-page="./Login" class="text-decoration-none small fw-bold text-dark border-bottom border-dark pb-1">Log In</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-7 d-none d-md-block position-relative">
+            <div class="w-100 h-100" style="background-image: url('https://m.media-amazon.com/images/I/71nbWeHh4PL._AC_SY879_.jpg'); background-size: cover; background-position: center;">
+                <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.02);"></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    main {
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .form-control:focus {
+        border-color: #e67e22 !important;
+        box-shadow: 0 0 0 0.25rem rgba(230, 126, 34, 0.2) !important;
+    }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

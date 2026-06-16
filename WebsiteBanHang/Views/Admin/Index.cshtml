@@ -1,0 +1,36 @@
+﻿@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityUser>
+
+<h2>Quản lý phân quyền Admin</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>
+                    @if (ViewBag.AdminIds.Contains(user.Id))
+                    {
+                        <form asp-controller="Admin" asp-action="RemoveRole" method="post">
+                            <input type="hidden" name="userId" value="@user.Id" />
+                            <span class="badge bg-success me-2">Đã là Admin</span>
+                            <button type="submit" class="btn btn-sm btn-danger">Hủy quyền</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form asp-controller="Admin" asp-action="GrantRole" method="post">
+                            <input type="hidden" name="userId" value="@user.Id" />
+                            <button type="submit" class="btn btn-sm btn-primary">Gán Admin</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,107 @@
+﻿@{
+    ViewData["Title"] = "Trang Chủ - Chào Mừng Đến Với Hira Tech";
+}
+
+<div class="position-relative overflow-hidden p-3 p-md-5 m-md-3 text-center bg-dark text-white rounded shadow"
+     style="background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1200') center/cover; min-height: 450px; d-flex; flex-direction: column; justify-content: center; align-items: center;">
+    <div class="col-md-8 p-lg-5 mx-auto my-5">
+        <h1 class="display-3 fw-bold text-uppercase text-info tracking-wide mb-3">Hira Tech</h1>
+        <p class="lead fw-normal text-light-50 mb-4">Hệ thống phân phối linh kiện máy tính, thiết bị mang, điện thoại, laptop và giải pháp an ninh công nghệ cao hàng đầu.</p>
+        <a class="btn btn-outline-info btn-lg px-4 fw-bold shadow-sm" asp-controller="Product" asp-action="Index">
+            <i class="bi bi-laptop"></i> Khám Phá Sản Phẩm Ngay
+        </a>
+    </div>
+    <div class="position-absolute bottom-0 start-0 p-3 d-none d-md-block">
+        <span class="badge bg-success px-3 py-2"><i class="bi bi-clock"></i> Mở cửa: 8:00 - 21:00 </span>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row g-5">
+        <div class="col-lg-7" id="about">
+            <h3 class="pb-3 mb-4 font-italic border-bottom text-primary fw-bold">
+                <i class="bi bi-info-circle-fill"></i> Thông tin về Hira Tech
+            </h3>
+            <p>Được thành lập vào năm 2026, <strong>Hira Tech</strong> bắt đầu hành trình với sứ mệnh mang đến những thiết bị phần cứng máy tính, điện thoại, máy tính bảng, laptop và giải pháp công nghệ chính hãng, chất lượng cao đến tận tay người tiêu dùng Việt Nam.</p>
+            <p>Bên cạnh việc cung cấp các dòng Laptop Gaming, máy tính văn phòng và linh kiện cao cấp (CPU, VGA, RAM), Điện thoại, Laptop chúng tôi còn tự hào có đội ngũ kỹ sư chuyên sâu chuyên tư vấn lắp đặt hệ thống mạng, camera an ninh và áp dụng Trí tuệ nhân tạo (Machine Learning) vào việc phát hiện sớm các nguy cơ tấn công mạng.</p>
+            
+            <div class="p-4 mb-3 bg-light rounded border-start border-info border-4 shadow-sm">
+                <p class="mb-2 italic">"Tận tâm - Chất lượng - Công nghệ tiên phong. Sự hài lòng và an toàn dữ liệu của khách hàng là kim chỉ nam cho mọi hoạt động của Hira Tech."</p>
+                <footer class="blockquote-footer fw-bold text-end">CEO & Founder: <cite title="Source Title">Hira Team</cite></footer>
+            </div>
+            
+            <p class="mt-4"><i class="bi bi-geo-alt-fill text-danger"></i> <strong>Địa chỉ trụ sở chính:</strong> 59/112/05 Đường Số 102, Phường Tăng Nhơn Phú A, Quận 9, TP. Hồ Chí Minh</p>
+        </div>
+
+        <div class="col-lg-5" id="services">
+            <h3 class="pb-3 mb-4 font-italic border-bottom text-success fw-bold">
+                <i class="bi bi-gear-fill"></i> Dịch Vụ Của Chúng Tôi
+            </h3>
+            
+            <div class="list-group shadow-sm">
+                <div class="list-group-item p-3">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1 fw-bold text-dark"><i class="bi bi-pc-display-horizontal text-primary"></i> Ráp PC Theo Yêu Cầu</h5>
+                        <small class="text-success fw-bold">Miễn phí công</small>
+                    </div>
+                    <p class="mb-1 text-muted small">Tư vấn cấu hình tối ưu cho Đồ họa, Gaming, AI và Văn phòng.</p>
+                </div>
+                <div class="list-group-item p-3">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1 fw-bold text-dark"><i class="bi bi-shield-check text-warning"></i> Giải Pháp An Ninh IoT</h5>
+                        <small class="text-success fw-bold">Khảo sát tận nơi</small>
+                    </div>
+                    <p class="mb-1 text-muted small">Hệ thống camera giám sát thông minh tích hợp cảnh báo tấn công từ xa.</p>
+                </div>
+                <div class="list-group-item p-3">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1 fw-bold text-dark"><i class="bi bi-tools text-danger"></i> Bảo Hành & Sửa Chữa</h5>
+                        <small class="text-success fw-bold">Siêu tốc</small>
+                    </div>
+                    <p class="mb-1 text-muted small">Cung cấp dịch vụ thay thế linh kiện, vệ sinh thiết bị phần cứng lấy liền.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-5">
+
+    <div class="row justify-content-center" id="contact">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-lg bg-white rounded p-4">
+                <h3 class="text-center text-dark fw-bold mb-3"><i class="bi bi-envelope-paper-fill text-info"></i> Đăng Ký Tư Vấn / Đặt Lịch Chăm Sóc</h3>
+                <p class="text-center text-muted mb-4">Hãy để lại thông tin, đội ngũ chuyên viên kỹ thuật của Hira Tech sẽ liên hệ hỗ trợ bạn trong vòng 15 phút.</p>
+                
+                <form action="#" method="post">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Họ và Tên</label>
+                            <input class="form-control" type="text" placeholder="Nhập tên của bạn..." required name="Name">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Số điện thoại liên hệ</label>
+                            <input class="form-control" type="tel" placeholder="Nhập số điện thoại..." required name="Phone">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Dịch vụ bạn quan tâm</label>
+                        <select class="form-select" name="ServiceType">
+                            <option value="Mua Linh Kiện">Mua sắm thiết bị/Linh kiện máy tính</option>
+                            <option value="Lắp đặt Camera">Lắp đặt hệ thống Camera giám sát</option>
+                            <option value="Bảo trì hệ thống">Sửa chữa / Bảo hành phần cứng</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Yêu cầu cụ thể / Ghi chú</label>
+                        <textarea class="form-control" rows="3" placeholder="Nhập chi tiết yêu cầu của bạn (ví dụ: Cần build PC 20 triệu, kiểm tra lỗi Camera...)" required name="Message"></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button class="btn btn-dark btn-lg px-5 shadow fw-bold" type="button" onclick="alert('Cảm ơn bạn đã gửi thông tin! Hira Tech sẽ liên hệ lại ngay.')">
+                            <i class="bi bi-send-fill text-info"></i> GỬI YÊU CẦU ĐẾN HIRA TECH
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

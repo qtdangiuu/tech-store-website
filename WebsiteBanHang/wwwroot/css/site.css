@@ -1,0 +1,49 @@
+/* Tối giản toàn bộ nền và font chữ hệ thống */
+body {
+    background-color: #f8f9fa !important;
+    color: #212529;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    margin-bottom: 60px;
+}
+
+/* Định dạng lại bảng danh sách sản phẩm cho rõ ràng, có đường kẻ mảnh */
+.table {
+    width: 100%;
+    margin-bottom: 1rem;
+    color: #212529;
+    vertical-align: top;
+    border-color: #dee2e6;
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+    .table th {
+        background-color: #f1f3f5;
+        color: #495057;
+        font-weight: 600;
+        border-bottom: 2px solid #dee2e6;
+        padding: 12px;
+    }
+
+    .table td {
+        padding: 12px;
+        border-bottom: 1px solid #dee2e6;
+        vertical-align: middle;
+    }
+
+/* Nút tạo mới gọn gàng */
+a[asp-action="Create"], .btn-primary {
+    background-color: #0d6efd;
+    color: white;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+    a[asp-action="Create"]:hover {
+        background-color: #0b5ed7;
+        color: white;
+    }

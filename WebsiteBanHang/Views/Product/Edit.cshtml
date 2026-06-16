@@ -1,0 +1,109 @@
+﻿@model WebsiteBanHang.Models.Product
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Cập Nhật Sản Phẩm";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-warning text-dark py-3">
+            <h4 class="mb-0 fw-bold"><i class="bi bi-pencil-square"></i> Chỉnh Sửa Thông Tin Sản Phẩm</h4>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="ImageUrl" />
+
+                <div class="row">
+                    <div class="col-md-7 border-end pe-md-4">
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-bold">Tên Sản Phẩm</label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Price" class="form-label fw-bold">Giá Bán (VNĐ)</label>
+                                <input asp-for="Price" type="number" step="0.01" class="form-control" />
+                                <span asp-validation-for="Price" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="CategoryId" class="form-label fw-bold">Danh Mục</label>
+                                <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select"></select>
+                                <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label fw-bold">Mô Tả Sản Phẩm</label>
+                            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Chọn Hình Ảnh Mới</label>
+                            <input type="file" name="imageProduct" class="form-control" id="imageInput" accept="image/*" />
+                            <span asp-validation-for="ImageUrl" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5 d-flex flex-column align-items-center justify-content-center bg-light rounded border p-3">
+                        <div class="text-center">
+                            <p class="fw-bold text-secondary mb-2"><i class="bi bi-eye"></i> Hình Ảnh Hiển Thị</p>
+                            
+                            <div class="position-relative p-2 border rounded bg-white shadow-sm d-flex align-items-center justify-content-center" style="width: 250px; height: 250px;">
+                                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                                {
+                                    <img src="@Model.ImageUrl" alt="Product Image" id="previewImage" class="img-fluid rounded" style="max-height: 100%; max-width: 100%; object-fit: contain;" />
+                                }
+                                else
+                                {
+                                    <img src="/images/no-image.png" alt="No Image" id="previewImage" class="img-fluid rounded" style="max-height: 100%; max-width: 100%; object-fit: contain;" />
+                                }
+                            </div>
+                            <small class="text-muted d-block mt-2">Hình ảnh sẽ tự động thay đổi ngay khi bạn chọn file mới.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center border-top pt-3 mt-4">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Hủy Bỏ
+                    </a>
+                    <button type="submit" class="btn btn-warning px-5 fw-bold text-dark shadow-sm">
+                        <i class="bi bi-check-circle-fill"></i> Cập Nhật Sản Phẩm
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // Xử lý sự kiện thay đổi file để preview ảnh lập tức
+        document.getElementById('imageInput').addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const img = document.getElementById("previewImage");
+                    if (img) {
+                        img.src = e.target.result;
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+}

@@ -1,0 +1,130 @@
+﻿@model WebsiteBanHang.Models.Product
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Thêm Mới Sản Phẩm";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white py-3">
+            <h4 class="mb-0 fw-bold"><i class="bi bi-plus-circle-fill"></i> Thêm Mới Sản Phẩm</h4>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Create" method="post" enctype="multipart/form-data" id="productForm">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row">
+                    <div class="col-md-7 border-end pe-md-4">
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-bold">Tên Sản Phẩm</label>
+                            <input asp-for="Name" class="form-control" placeholder="Nhập tên sản phẩm..." />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Price" class="form-label fw-bold">Giá Bán (VNĐ)</label>
+                                <input type="text" class="form-control text-danger fw-bold" id="priceDisplay" placeholder="1.000.000" />
+                                
+                                <input asp-for="Price" type="hidden" id="priceHidden" />
+                                <span asp-validation-for="Price" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="CategoryId" class="form-label fw-bold">Danh Mục</label>
+                                <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select">
+                                    <option value="">-- Chọn danh mục sản phẩm --</option>
+                                </select>
+                                <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label fw-bold">Mô Tả Sản Phẩm</label>
+                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Nhập mô tả chi tiết..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Hình Ảnh Sản Phẩm</label>
+                            <input type="file" name="imageProduct" class="form-control" id="imageInput" accept="image/*" />
+                            <span asp-validation-for="ImageUrl" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5 d-flex flex-column align-items-center justify-content-center bg-light rounded border p-3">
+                        <div class="text-center">
+                            <p class="fw-bold text-secondary mb-2"><i class="bi bi-eye"></i> Hình Ảnh Hiển Thị</p>
+                            
+                            <div class="position-relative p-2 border rounded bg-white shadow-sm d-flex align-items-center justify-content-center" style="width: 250px; height: 250px;">
+                                <img src="/images/no-image.png" alt="No Image" id="previewImage" class="img-fluid rounded" style="max-height: 100%; max-width: 100%; object-fit: contain;" />
+                            </div>
+                            <small class="text-muted d-block mt-2">Hình ảnh sẽ tự động hiển thị ngay khi bạn chọn file.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center border-top pt-3 mt-4">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Hủy Bỏ
+                    </a>
+                    <button type="submit" class="btn btn-primary px-5 fw-bold shadow-sm">
+                        <i class="bi bi-check-circle-fill"></i> Thêm Sản Phẩm
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // 1. JS định dạng tiền tệ tự động thêm dấu chấm khi người dùng gõ
+        const priceDisplay = document.getElementById('priceDisplay');
+        const priceHidden = document.getElementById('priceHidden');
+
+        priceDisplay.addEventListener('input', function (e) {
+            // Lấy chuỗi chỉ gồm số, loại bỏ các ký tự khác
+            let value = this.value.replace(/\D/g, '');
+            
+            // Nếu có giá trị số, gán giá trị thuần số vào thẻ hidden để lưu database
+            if (value) {
+                priceHidden.value = value;
+                // Chuyển đổi định dạng chuỗi thành số có dấu chấm phân cách hàng nghìn (Việt Nam)
+                this.value = parseInt(value).toLocaleString('vi-VN');
+            } else {
+                priceHidden.value = '';
+                this.value = '';
+            }
+        });
+
+        // Chỉ cho phép nhập số vào ô hiển thị giá
+        priceDisplay.addEventListener('keypress', function (e) {
+            if (e.which < 48 || e.which > 57) {
+                e.preventDefault();
+            }
+        });
+
+
+        // 2. JS xử lý hiển thị ảnh tức thì ngay khi chọn file
+        document.getElementById('imageInput').addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const img = document.getElementById("previewImage");
+                    if (img) {
+                        img.src = e.target.result;
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+}

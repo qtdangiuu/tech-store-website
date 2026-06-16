@@ -1,0 +1,54 @@
+﻿@page
+@model LogoutModel
+@{
+    ViewData["Title"] = "Log out";
+}
+
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card shadow border-0 rounded-3 overflow-hidden bg-white">
+        <div class="card-header bg-dark text-white text-center py-4">
+            <h3 class="mb-0 fw-bold text-uppercase"><i class="bi bi-box-arrow-left"></i> Đăng Xuất Hệ Thống</h3>
+        </div>
+
+        <div class="card-body p-5 text-center">
+            @{
+                if (User.Identity?.IsAuthenticated ?? false)
+                {
+                    <h4 class="text-dark mb-3 fw-semibold">Bạn có chắc chắn muốn đăng xuất không?</h4>
+                    <p class="text-muted small mb-4">Hành động này sẽ kết thúc phiên làm việc hiện tại của tài khoản quản trị trên trình duyệt.</p>
+
+                    <form class="form-inline d-flex justify-content-center gap-3" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
+                        <a href="/" class="btn btn-outline-secondary px-4 py-2 fw-bold" style="border-radius: 4px;">
+                            Hủy Bỏ
+                        </a>
+                        <button type="submit" class="btn text-white px-4 py-2 fw-bold shadow-sm" style="background-color: #e67e22; border: none; border-radius: 4px;">
+                            Xác Nhận Đăng Xuất
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <div class="py-3">
+                        <div class="mb-3 text-success">
+                            <i class="bi bi-check-circle-fill" style="font-size: 3rem;"></i>
+                        </div>
+                        <h4 class="text-dark fw-bold mb-2">Đăng xuất thành công!</h4>
+                        <p class="text-muted small mb-4">Bạn đã rời khỏi hệ thống quản trị một cách an toàn.</p>
+                        
+                        <a href="/" class="btn btn-dark px-4 py-2 fw-bold" style="border-radius: 4px;">
+                            <i class="bi bi-house-door-fill"></i> Quay Về Trang Chủ
+                        </a>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Giữ nguyên định dạng để đồng bộ với hai trang trước */
+    main {
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+</style>

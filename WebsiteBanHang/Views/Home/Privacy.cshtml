@@ -1,0 +1,97 @@
+﻿@{
+    ViewData["Title"] = "Chính Sách Bảo Mật";
+}
+
+<div class="container mt-5 mb-5" style="max-width: 900px;">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-dark text-uppercase" style="letter-spacing: 1px;">
+            <i class="bi bi-shield-lock-fill text-warning"></i> @ViewData["Title"]
+        </h1>
+        <p class="text-muted">Cập nhật lần cuối: Tháng 06/2026. Chúng tôi cam kết bảo vệ tuyệt đối an toàn thông tin cá nhân của bạn.</p>
+        <hr class="w-25 mx-auto" style="border-top: 3px solid #e67e22;" />
+    </div>
+
+    <div class="row g-4">
+        <div class="col-100">
+            
+            <div class="card shadow-sm border-0 rounded-3 mb-4 bg-white">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold text-dark mb-3">
+                        <span class="badge me-2" style="background-color: #e67e22;">1</span> Thu Thập Thông Tin Cá Nhân
+                    </h5>
+                    <p class="text-secondary mb-0">
+                        Khi bạn đăng ký tài khoản hoặc thực hiện mua sắm tại hệ thống của chúng tôi, các thông tin bao gồm:
+                        <strong class="text-dark">Họ tên, Địa chỉ email, Số điện thoại, và Địa chỉ giao hàng</strong> sẽ được thu thập nhằm mục đích hoàn tất đơn hàng và hỗ trợ kỹ thuật.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 rounded-3 mb-4 bg-white">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold text-dark mb-3">
+                        <span class="badge me-2" style="background-color: #e67e22;">2</span> Mục Đích Sử Dụng
+                    </h5>
+                    <ul class="text-secondary mb-0 ps-3">
+                        <li class="mb-2">Xử lý, giao nhận đơn hàng và cập nhật trạng thái vận chuyển.</li>
+                        <li class="mb-2">Gửi thông báo bảo mật tài khoản hoặc cập nhật tính năng mới từ hệ thống.</li>
+                        <li>Ngăn chặn các hành vi gian lận, tấn công giả mạo hoặc truy cập trái phép.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 rounded-3 mb-4 bg-white">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold text-dark mb-3">
+                        <span class="badge me-2" style="background-color: #e67e22;">3</span> Cam Kết Bảo Mật (Cookies & Mã hóa)
+                    </h5>
+                    <p class="text-secondary mb-0">
+                        Hệ thống áp dụng cơ chế xác thực <strong class="text-dark">ASP.NET Core Identity</strong> chuẩn kết hợp mã hóa dữ liệu. Chúng tôi sử dụng Cookie lưu trữ ngắn hạn để duy trì trạng thái đăng nhập an toàn của bạn và cam kết không chia sẻ thông tin cá nhân cho bất kỳ bên thứ ba nào vì mục đích thương mại.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card shadow border-0 rounded-3 bg-dark text-white overflow-hidden">
+                <div class="card-body p-4 py-5 text-center">
+                    <h4 class="fw-bold mb-2 text-uppercase" style="color: #e67e22;">Thông Tin Liên Hệ & Hỗ Trợ</h4>
+                    <p class="text-muted small mb-4">Nếu bạn có bất kỳ câu hỏi nào về chính sách bảo mật, hãy kết nối với chúng tôi qua các kênh sau:</p>
+                    
+                    <div class="d-flex flex-wrap justify-content-center gap-4 mb-4">
+                        <span class="fs-6"><i class="bi bi-geo-alt-fill text-warning"></i> 59/112/05 Đường 102, Tăng Nhơn Phú A, Quận 9, TP.Hồ Chí Minh, Việt Nam</span>
+                        <span class="fs-6"><i class="bi bi-envelope-fill text-warning"></i> vodinhquoctruong290505@gmail.com</span>
+                        <span class="fs-6"><i class="bi bi-telephone-fill text-warning"></i> 0342.450.040</span>
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="https://www.facebook.com/qtruong.2005/" target="_blank" class="btn btn-outline-light btn-lg px-3 py-2 rounded-circle shadow-sm" title="Facebook">
+                            <i class="bi bi-facebook fs-5"></i>
+                        </a>
+                        <a href="https://instagram.com/your-username" target="_blank" class="btn btn-outline-light btn-lg px-3 py-2 rounded-circle shadow-sm" title="Instagram">
+                            <i class="bi bi-instagram fs-5"></i>
+                        </a>
+                        <a href="https://github.com/your-username" target="_blank" class="btn btn-outline-light btn-lg px-3 py-2 rounded-circle shadow-sm" title="GitHub">
+                            <i class="bi bi-github fs-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Chỉnh sửa hiệu ứng hover nhẹ cho các khối chính sách */
+    .card {
+        transition: transform 0.2s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+    /* Chỉnh màu icon mạng xã hội khi hover */
+    .btn-outline-light:hover {
+        background-color: #e67e22 !important;
+        border-color: #e67e22 !important;
+        color: white !important;
+    }
+</style>

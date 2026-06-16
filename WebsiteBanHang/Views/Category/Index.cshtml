@@ -1,0 +1,67 @@
+﻿@model IEnumerable<WebsiteBanHang.Models.Category>
+
+@{
+    ViewData["Title"] = "Quản Lý Danh Mục";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-1 text-uppercase"><i class="bi bi-tags-fill text-success"></i> Danh Mục Sản Phẩm</h2>
+            <p class="text-muted mb-0">Quản lý các nhóm danh mục ngành hàng công nghệ của hệ thống</p>
+        </div>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Create" class="btn btn-success px-4 py-2 fw-bold shadow-sm rounded-pill">
+                <i class="bi bi-plus-circle-fill"></i> Tạo Danh Mục Mới
+            </a>
+        }
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th style="width: 15%">Mã danh mục</th>
+                            <th class="text-start" style="width: 55%">Tên danh mục sản phẩm</th>
+                            <th style="width: 30%">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="fw-bold text-secondary">#@item.Id</td>
+                                    <td class="text-start fw-bold text-dark">@item.Name</td>
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-2">
+                                            @if (User.IsInRole("Admin"))
+                                            {
+                                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-warning btn-sm fw-bold text-dark">
+                                                    <i class="bi bi-pencil-square"></i> Sửa
+                                                </a>
+                                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm fw-bold">
+                                                    <i class="bi bi-trash3-fill"></i> Xóa
+                                                </a>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="3" class="text-muted py-4">Chưa có danh mục nào được tạo.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
