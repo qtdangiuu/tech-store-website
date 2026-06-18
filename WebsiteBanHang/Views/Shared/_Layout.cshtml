@@ -157,6 +157,36 @@
                     transform: translateY(0);
                 }
             }
+
+            /* Hover là hiện menu */
+            .nav-item.dropdown:hover .dropdown-menu {
+                display: block;
+                margin-top: 0;
+            }
+
+            .dropdown {
+                position: relative;
+            }
+
+            .dropdown-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                z-index: 99999 !important;
+            }
+
+            .dropdown:hover .dropdown-menu {
+                display: block;
+            }
+
+            header,
+            .navbar,
+            .navbar-collapse {
+                position: relative;
+                z-index: 99999;
+            }
+
     </style>
 </head>
 
@@ -198,10 +228,8 @@
                             <a class="nav-link"
                                    asp-controller="Home"
                                    asp-action="Index">
-
                                 <i class="bi bi-house-door-fill text-primary"></i>
                                 Trang Chủ
-
                             </a>
                         </li>
 
@@ -209,27 +237,63 @@
                             <a class="nav-link"
                                    asp-controller="Product"
                                    asp-action="Index">
-
                                 <i class="bi bi-box-seam text-warning"></i>
                                 Sản Phẩm
-
                             </a>
                         </li>
 
                         @if (User.IsInRole("Admin"))
-                            {
-                                <li class="nav-item">
-                                    <a class="nav-link"
-                                    asp-controller="Category"
-                                    asp-action="Index">
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle"
+                                       href="#"
+                                       id="adminDropdown">
 
-                                        <i class="bi bi-tags-fill text-success"></i>
-                                        Danh Mục
+                                    <i class="bi bi-gear-fill text-warning"></i>
+                                    Quản lý
 
-                                    </a>
-                                </li>
-                            }
-                            <li class="nav-item">
+                                </a>
+
+                                <ul class="dropdown-menu shadow border-0">
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                               asp-controller="Category"
+                                               asp-action="Index">
+
+                                            <i class="bi bi-tags-fill"></i>
+                                            Quản lý danh mục
+
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                               asp-controller="Order"
+                                               asp-action="Manage">
+
+                                            <i class="bi bi-bag-check-fill"></i>
+                                            Quản lý đơn hàng
+
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                               asp-controller="Statistics"
+                                               asp-action="Index">
+
+                                            <i class="bi bi-bar-chart-fill"></i>
+                                            Thống kê
+
+                                        </a>
+                                    </li>
+
+                                </ul>
+                            </li>
+                        }
+
+                        <li class="nav-item">
                             <a class="nav-link"
                                    asp-controller="Home"
                                    asp-action="Privacy">
@@ -246,27 +310,12 @@
 
                         @if (User.Identity.IsAuthenticated && !User.IsInRole("Admin"))
                         {
-                            <li class="nav-item">
-                                <a class="nav-link"
-                                       asp-controller="Order"
-                                       asp-action="History">
-                                    <i class="bi bi-clock-history"></i>
-                                    Lịch sử mua hàng
-                                </a>
-                            </li>
-                        }
-
-                        @if (User.IsInRole("Admin"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link"
-                                       asp-controller="Order"
-                                       asp-action="Manage">
-
-                                    Quản lý đơn hàng
-
-                                </a>
-                            </li>
+                            <a class="nav-link"
+                                   asp-controller="Order"
+                                   asp-action="History">
+                                <i class="bi bi-clock-history"></i>
+                                Lịch sử mua hàng
+                            </a>
                         }
 
                         <!-- Giỏ hàng -->
@@ -285,21 +334,6 @@
                                 </span>
 
                             </a>
-                        }
-
-                        @if (SignInManager.IsSignedIn(User))
-                        {
-                            @if (User.IsInRole("Admin"))
-                            {
-                                <a class="nav-link text-info"
-                                       asp-controller="Admin"
-                                       asp-action="Index">
-
-                                    <i class="bi bi-gear-fill"></i>
-                                    Admin
-
-                                </a>
-                            }
                         }
 
                         <partial name="_LoginPartial" />
@@ -346,6 +380,7 @@
     @await RenderSectionAsync("Scripts", required: false)
 
 </body>
+
 <script>
     $(document).ready(function () {
 
@@ -355,5 +390,9 @@
 
     });
 </script>
+
+
 </html>
+
+
 

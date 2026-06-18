@@ -54,13 +54,31 @@ public class OrderController : Controller
     }
 
     [Authorize(Roles = "Admin")]
-    public async Task<IActionResult> Manage()
+    public async Task<IActionResult> Manage(
+     OrderStatus? status,
+     string? phoneNumber)
     {
-        var orders = await _context.Orders
-            .OrderByDescending(x => x.OrderDate)
-            .ToListAsync();
+        var orders = _context.Orders
+            .Include(o => o.OrderDetails)
+            .ThenInclude(d => d.Product)
+            .OrderByDescending(o => o.OrderDate)
+            .AsQueryable();
 
-        return View(orders);
+        if (status.HasValue)
+        {
+            orders = orders.Where(x => x.Status == status.Value);
+        }
+
+        if (!string.IsNullOrEmpty(phoneNumber))
+        {
+            orders = orders.Where(x =>
+                x.PhoneNumber.Contains(phoneNumber));
+        }
+
+        ViewBag.SelectedStatus = status;
+        ViewBag.PhoneNumber = phoneNumber;
+
+        return View(await orders.ToListAsync());
     }
 
     [HttpPost]
@@ -80,5 +98,19 @@ public class OrderController : Controller
 
         return RedirectToAction(nameof(Manage));
     }
+
+    [Authorize(Roles = "Admin")]
+public async Task<IActionResult> AdminDetails(int id)
+{
+    var order = await _context.Orders
+        .Include(x => x.OrderDetails)
+        .ThenInclude(x => x.Product)
+        .FirstOrDefaultAsync(x => x.Id == id);
+
+    if (order == null)
+        return NotFound();
+
+    return View(order);
+}
 
 }

@@ -1,0 +1,163 @@
+﻿@model WebsiteBanHang.Models.Order
+
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-4">
+
+        <h2>
+            <i class="bi bi-receipt"></i>
+            Chi tiết đơn hàng #@Model.Id
+        </h2>
+
+        <a asp-action="Manage"
+               class="btn btn-secondary">
+
+            <i class="bi bi-arrow-left"></i>
+            Quay lại
+
+        </a>
+
+    </div>
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-primary text-white">
+
+            <h5 class="mb-0">
+                Thông tin khách hàng
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <p>
+                        <strong>Họ tên:</strong>
+                        @Model.CustomerName
+                    </p>
+
+                    <p>
+                        <strong>Số điện thoại:</strong>
+                        @Model.PhoneNumber
+                    </p>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <p>
+                        <strong>Ngày đặt:</strong>
+                        @Model.OrderDate.ToString("dd/MM/yyyy HH:mm")
+                    </p>
+
+                    <p>
+                        <strong>Trạng thái:</strong>
+                        @Model.Status.ToVietnamese()
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <p>
+                <strong>Địa chỉ giao hàng:</strong>
+                @Model.ShippingAddress
+            </p>
+
+            @if (!string.IsNullOrEmpty(Model.Notes))
+            {
+                <p>
+                    <strong>Ghi chú:</strong>
+                    @Model.Notes
+                </p>
+            }
+
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-success text-white">
+
+            <h5 class="mb-0">
+                Danh sách sản phẩm
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th width="120">Số lượng</th>
+                        <th width="150">Đơn giá</th>
+                        <th width="180">Thành tiền</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model.OrderDetails!)
+                    {
+                        <tr>
+
+                            <td>
+                                @item.Product?.Name
+                            </td>
+
+                            <td>
+                                @item.Quantity
+                            </td>
+
+                            <td>
+                                @item.Price.ToString("#,##0") VNĐ
+                            </td>
+
+                            <td>
+                                @((item.Price * item.Quantity).ToString("#,##0")) VNĐ
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+                <tfoot>
+
+                    <tr class="table-warning">
+
+                        <th colspan="3" class="text-end">
+                            Tổng thanh toán
+                        </th>
+
+                        <th>
+                            @Model.TotalPrice.ToString("#,##0") VNĐ
+                        </th>
+
+                    </tr>
+
+                </tfoot>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

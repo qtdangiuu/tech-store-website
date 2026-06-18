@@ -1,0 +1,390 @@
+﻿@{
+    ViewData["Title"] = "Dashboard Thống Kê";
+}
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">
+                <i class="bi bi-bar-chart-fill text-primary"></i>
+                Dashboard Thống Kê
+            </h2>
+            <p class="text-muted mb-0">
+                Tổng quan hoạt động của hệ thống
+            </p>
+        </div>
+    </div>
+
+    <!-- THỐNG KÊ TỔNG QUAN -->
+    <div class="row g-4">
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card stat-card bg-primary text-white border-0 shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6>Tổng sản phẩm</h6>
+                            <h2 class="fw-bold">@ViewBag.TotalProducts</h2>
+                        </div>
+                        <i class="bi bi-box-seam fs-1 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card stat-card bg-success text-white border-0 shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6>Tổng đơn hàng</h6>
+                            <h2 class="fw-bold">@ViewBag.TotalOrders</h2>
+                        </div>
+                        <i class="bi bi-bag-check fs-1 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card stat-card bg-warning text-dark border-0 shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6>Khách hàng</h6>
+                            <h2 class="fw-bold">@ViewBag.TotalCustomers</h2>
+                        </div>
+                        <i class="bi bi-people-fill fs-1 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card stat-card bg-danger text-white border-0 shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6>Tổng doanh thu</h6>
+                            <h4 class="fw-bold">
+                                @(((decimal)ViewBag.TotalRevenue).ToString("#,##0")) VNĐ
+                            </h4>
+                        </div>
+                        <i class="bi bi-cash-stack fs-1 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TRẠNG THÁI ĐƠN HÀNG -->
+    <div class="card border-0 shadow mt-5">
+
+        <div class="card-header bg-white">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-truck"></i>
+                Trạng thái đơn hàng
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row text-center g-3">
+
+                <div class="col">
+                    <div class="p-3 rounded bg-warning-subtle">
+                        <h3>@ViewBag.PendingOrders</h3>
+                        <span>Chờ xác nhận</span>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="p-3 rounded bg-info-subtle">
+                        <h3>@ViewBag.ProcessingOrders</h3>
+                        <span>Đang xử lý</span>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="p-3 rounded bg-primary-subtle">
+                        <h3>@ViewBag.ShippingOrders</h3>
+                        <span>Đang giao</span>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="p-3 rounded bg-success-subtle">
+                        <h3>@ViewBag.CompletedOrders</h3>
+                        <span>Hoàn thành</span>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="p-3 rounded bg-danger-subtle">
+                        <h3>@ViewBag.CancelledOrders</h3>
+                        <span>Đã hủy</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DOANH THU HÔM NAY -->
+    <div class="row mt-4">
+
+        <div class="col-md-6">
+
+            <div class="card border-0 shadow bg-success text-white">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-cash-coin fs-1"></i>
+
+                    <h5 class="mt-2">
+                        Doanh thu hôm nay
+                    </h5>
+
+                    <h2 class="fw-bold">
+                        @(((decimal)ViewBag.TodayRevenue).ToString("#,##0")) VNĐ
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card border-0 shadow bg-info text-white">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-bag-check-fill fs-1"></i>
+
+                    <h5 class="mt-2">
+                        Đơn hàng hôm nay
+                    </h5>
+
+                    <h2 class="fw-bold">
+                        @ViewBag.TodayOrders
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BỘ LỌC DOANH THU -->
+    <div class="card shadow border-0 mt-4">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-funnel-fill"></i>
+                Thống kê doanh thu theo tháng
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="get">
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+
+                        <label class="form-label fw-bold">
+                            Tháng
+                        </label>
+
+                        <select name="month" class="form-select">
+
+                            @for (int i = 1; i <= 12; i++)
+                            {
+                                if ((int)ViewBag.SelectedMonth == i)
+                                {
+                                    <option value="@i" selected>
+                                        Tháng @i
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="@i">
+                                        Tháng @i
+                                    </option>
+                                }
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label fw-bold">
+                            Năm
+                        </label>
+
+                        <select name="year" class="form-select">
+
+                            @for (int i = DateTime.Now.Year; i >= 2025; i--)
+                            {
+                                if ((int)ViewBag.SelectedYear == i)
+                                {
+                                    <option value="@i" selected>
+                                        @i
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="@i">
+                                        @i
+                                    </option>
+                                }
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-4 d-flex align-items-end">
+
+                        <button class="btn btn-primary w-100">
+                            <i class="bi bi-search"></i>
+                            Xem thống kê
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+            <hr />
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <div class="card bg-success text-white border-0">
+
+                        <div class="card-body text-center">
+
+                            <h2 class="fw-bold">
+                                @(((decimal)ViewBag.FilterRevenue).ToString("#,##0")) VNĐ
+                            </h2>
+
+                            <p class="mb-0">
+                                Doanh thu tháng đã chọn
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="card bg-primary text-white border-0">
+
+                        <div class="card-body text-center">
+
+                            <h2 class="fw-bold">
+                                @ViewBag.FilterOrderCount
+                            </h2>
+
+                            <p class="mb-0">
+                                Đơn hàng hoàn thành
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TOP SẢN PHẨM -->
+    <div class="card border-0 shadow mt-4">
+
+        <div class="card-header bg-white">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-trophy-fill text-warning"></i>
+                Top 5 Sản Phẩm Bán Chạy
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Sản phẩm</th>
+                        <th>Đã bán</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @{
+                        int stt = 1;
+                    }
+
+                    @foreach (var item in ViewBag.TopProducts)
+                    {
+                        <tr>
+                            <td>@stt</td>
+
+                            <td>@item.ProductName</td>
+
+                            <td>
+                                <span class="badge bg-success fs-6">
+                                    @item.QuantitySold
+                                </span>
+                            </td>
+                        </tr>
+
+                        stt++;
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+    .stat-card {
+        border-radius: 20px;
+        transition: all .3s ease;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+        }
+
+    .card {
+        border-radius: 15px;
+    }
+
+</style>
