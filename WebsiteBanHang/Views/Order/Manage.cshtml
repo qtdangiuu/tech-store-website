@@ -1,0 +1,169 @@
+﻿@model IEnumerable<WebsiteBanHang.Models.Order>
+
+@using WebsiteBanHang.Models
+
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">
+                <i class="bi bi-bag-check-fill text-primary"></i>
+                Quản Lý Đơn Hàng
+            </h2>
+            <p class="text-muted mb-0">
+                Quản lý trạng thái đơn hàng của khách hàng
+            </p>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="bi bi-check-circle-fill"></i>
+            @TempData["Success"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+        </div>
+    }
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Khách hàng</th>
+                            <th>SĐT</th>
+                            <th>Ngày đặt</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                            <th width="250">Cập nhật</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <td>
+                                    <strong>#@item.Id</strong>
+                                </td>
+
+                                <td>
+                                    @item.CustomerName
+                                </td>
+
+                                <td>
+                                    @item.PhoneNumber
+                                </td>
+
+                                <td>
+                                    @item.OrderDate.ToString("dd/MM/yyyy HH:mm")
+                                </td>
+
+                                <td class="text-danger fw-bold">
+                                    @item.TotalPrice.ToString("#,##0") VNĐ
+                                </td>
+
+                                <td>
+
+                                    @if (item.Status == OrderStatus.Pending)
+                                    {
+                                        <span class="badge bg-warning text-dark">
+                                            @item.Status.ToVietnamese()
+                                        </span>
+                                    }
+                                    else if (item.Status == OrderStatus.Processing)
+                                    {
+                                        <span class="badge bg-info">
+                                            @item.Status.ToVietnamese()
+                                        </span>
+                                    }
+                                    else if (item.Status == OrderStatus.Shipping)
+                                    {
+                                        <span class="badge bg-primary">
+                                            @item.Status.ToVietnamese()
+                                        </span>
+                                    }
+                                    else if (item.Status == OrderStatus.Completed)
+                                    {
+                                        <span class="badge bg-success">
+                                            @item.Status.ToVietnamese()
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">
+                                            @item.Status.ToVietnamese()
+                                        </span>
+                                    }
+
+                                </td>
+
+                                <td>
+
+                                    <form asp-action="UpdateStatus"
+                                          method="post"
+                                          class="d-flex gap-2">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.Id" />
+
+                                        <select name="status"
+                                                class="form-select form-select-sm">
+
+                                            @foreach (OrderStatus status in Enum.GetValues(typeof(OrderStatus)))
+                                            {
+                                                <option value="@status"
+                                                        selected="@(status == item.Status)">
+
+                                                    @status.ToVietnamese()
+
+                                                </option>
+                                            }
+
+                                        </select>
+
+                                        <button type="submit"
+                                                class="btn btn-success btn-sm">
+
+                                            <i class="bi bi-check-lg"></i>
+
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+    ```
+
+</div>

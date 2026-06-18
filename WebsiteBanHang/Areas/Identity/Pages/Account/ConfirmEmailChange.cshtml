@@ -1,0 +1,76 @@
+﻿@page
+@model ConfirmEmailChangeModel
+@{
+    ViewData["Title"] = "Xác nhận đổi Email";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+    .confirm-change-card {
+        max-width: 500px;
+        margin: 50px auto;
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        border: 1px solid #f0f0f0;
+    }
+
+    .icon-box-change {
+        width: 80px;
+        height: 80px;
+        background: #e1f5fe;
+        color: #3498db;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 2.5rem;
+    }
+
+    .confirm-change-card h2 {
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 15px;
+    }
+
+    .confirm-change-card p {
+        color: #7f8c8d;
+        line-height: 1.6;
+        margin-bottom: 30px;
+    }
+
+    .btn-action {
+        background-color: #3498db;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+        .btn-action:hover {
+            background-color: #2980b9;
+            color: white;
+        }
+</style>
+
+<div class="confirm-change-card">
+    <div class="icon-box-change">
+        <i class="fa fa-envelope-o"></i>
+    </div>
+    
+    <h2>Xác nhận thay đổi Email</h2>
+    
+    <div style="margin-bottom: 25px;">
+        <partial name="_StatusMessage" model="Model.StatusMessage" />
+    </div>
+
+    <p>Hệ thống đã nhận yêu cầu thay đổi địa chỉ email của bạn. Vui lòng kiểm tra lại trạng thái để hoàn tất quá trình cập nhật thông tin tài khoản.</p>
+
+    <a asp-page="./Login" class="btn-action">Quay lại trang Đăng nhập</a>
+</div>

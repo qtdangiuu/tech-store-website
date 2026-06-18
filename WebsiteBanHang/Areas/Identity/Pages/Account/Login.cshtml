@@ -2,73 +2,324 @@
 @model LoginModel
 
 @{
-    ViewData["Title"] = "Log in";
+    ViewData["Title"] = "Đăng nhập";
 }
 
-<div class="container-fluid p-0 my-5 shadow rounded-3 overflow-hidden bg-white" style="max-width: 1100px; min-height: 650px;">
-    <div class="row g-0 min-vh-100" style="min-height: 650px !important;">
-        
-        <div class="col-md-5 d-flex align-items-center bg-white px-5 py-4">
+<div class="container-fluid p-0 my-5 shadow-lg overflow-hidden bg-white login-container"
+     style="max-width:1100px; min-height:650px;">
+
+    ```
+    <div class="row g-0" style="min-height:650px;">
+
+        <!-- FORM LOGIN -->
+        <div class="col-md-5 d-flex align-items-center bg-white px-5 py-4 login-section">
+
             <div class="w-100">
-                <h2 class="fw-bold text-dark mb-2" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Login to Hira Shop</h2>
-                <p class="text-muted small mb-4">Chào bạn! Vui lòng nhập thông tin tài khoản hoặc đăng ký tài khoản mới.</p>
-                
+
+                <h2 class="fw-bold text-dark mb-2">
+                    Welcome Back 👋
+                </h2>
+
+                <p class="text-muted mb-4">
+                    Chào bạn! Vui lòng đăng nhập để tiếp tục mua sắm tại Hira Shop.
+                </p>
+
                 <form id="account" method="post">
-                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3" role="alert"></div>
-                    
-                    <div class="mb-3">
-                        <label asp-for="Input.Email" class="form-label text-secondary small fw-bold">Tên đăng nhập (Username)</label>
-                        <input asp-for="Input.Email" class="form-control py-2 text-dark border-secondary-subtle" autocomplete="username" aria-required="true" placeholder="Nhập tài khoản email (Your email)" style="border-radius: 4px;" />
-                        <span asp-validation-for="Input.Email" class="text-danger small"></span>
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger small mb-3"
+                         role="alert">
                     </div>
-                    
+
+                    <!-- EMAIL -->
                     <div class="mb-3">
-                        <label asp-for="Input.Password" class="form-label text-secondary small fw-bold">Mật khẩu (Password)</label>
-                        <input asp-for="Input.Password" class="form-control py-2 text-dark border-secondary-subtle" autocomplete="current-password" aria-required="true" placeholder="Nhập mật khẩu (Your Password)" style="border-radius: 4px;" />
-                        <span asp-validation-for="Input.Password" class="text-danger small"></span>
+
+                        <label asp-for="Input.Email"
+                               class="form-label fw-bold text-secondary small">
+
+                            <i class="bi bi-envelope-fill me-1 text-warning"></i>
+                            Tên đăng nhập (Email)
+
+                        </label>
+
+                        <input asp-for="Input.Email"
+                               class="form-control"
+                               autocomplete="username"
+                               aria-required="true"
+                               placeholder="Nhập email của bạn" />
+
+                        <span asp-validation-for="Input.Email"
+                              class="text-danger small">
+                        </span>
+
                     </div>
-                    
+
+                    <!-- PASSWORD -->
+                    <div class="mb-3">
+
+                        <label asp-for="Input.Password"
+                               class="form-label fw-bold text-secondary small">
+
+                            <i class="bi bi-lock-fill me-1 text-warning"></i>
+                            Mật khẩu
+
+                        </label>
+
+                        <input asp-for="Input.Password"
+                               class="form-control"
+                               autocomplete="current-password"
+                               aria-required="true"
+                               placeholder="Nhập mật khẩu" />
+
+                        <span asp-validation-for="Input.Password"
+                              class="text-danger small">
+                        </span>
+
+                    </div>
+
+                    <!-- REMEMBER -->
                     <div class="d-flex justify-content-between align-items-center mb-4">
+
                         <div class="form-check">
-                            <input class="form-check-input border-secondary" asp-for="Input.RememberMe" id="rememberMeCheck" />
-                            <label class="form-check-label text-secondary small" for="rememberMeCheck">
+
+                            <input class="form-check-input"
+                                   asp-for="Input.RememberMe"
+                                   id="rememberMeCheck" />
+
+                            <label class="form-check-label text-secondary small"
+                                   for="rememberMeCheck">
+
                                 Remember me
+
                             </label>
+
                         </div>
-                        <a id="forgot-password" asp-page="./ForgotPassword" class="text-decoration-none small text-secondary border-bottom border-secondary-subtle pb-1">Forgot Password</a>
+
+                        <a id="forgot-password"
+                               asp-page="./ForgotPassword"
+                               class="forgot-link">
+
+                            Quên mật khẩu?
+
+                        </a>
+
                     </div>
-                    
-                    <button id="login-submit" type="submit" class="btn text-white w-100 py-2.5 fw-bold shadow-sm rounded-1 text-uppercase" style="background-color: #e67e22; border: none; letter-spacing: 0.5px; font-size: 0.95rem;">
-                    Đăng nhập
+
+                    <button id="login-submit"
+                            type="submit"
+                            class="btn btn-login w-100">
+
+                        <i class="bi bi-box-arrow-in-right me-2"></i>
+                        ĐĂNG NHẬP
+
                     </button>
+
                 </form>
 
                 <div class="text-center mt-4">
-                    <span class="text-muted small">Chưa có tài khoản? </span>
-                    <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl" class="text-decoration-none small fw-bold text-dark">Đăng ký mới</a>
+
+                    <span class="text-muted small">
+                        Chưa có tài khoản?
+                    </span>
+
+                    <a asp-page="./Register"
+                           asp-route-returnUrl="@Model.ReturnUrl"
+                           class="register-link">
+
+                        Đăng ký ngay
+
+                    </a>
+
                 </div>
+
             </div>
+
         </div>
-        
-        <div class="col-md-7 d-none d-md-block position-relative">
-            <div class="w-100 h-100" style="background-image: url('https://tse4.mm.bing.net/th/id/OIP.mn14NJkX5NgRkRWY2OeBJAHaNK?cb=thfvnextfalcon&rs=1&pid=ImgDetMain&o=7&rm=3'); background-size: cover; background-position: center;">
-                <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.02);"></div>
+
+        <!-- IMAGE -->
+        <div class="col-md-7 d-none d-md-block position-relative image-side">
+
+            <div class="image-overlay"></div>
+
+            <div class="hero-text">
+
+                <h1>HIRA SHOP</h1>
+
+                <p>
+                    Công nghệ • Chất lượng • Uy tín
+                </p>
+
             </div>
+
         </div>
 
     </div>
+    ```
+
 </div>
 
 <style>
+
     main {
         max-width: 100% !important;
         padding: 0 !important;
+        background: linear-gradient(135deg,#f8fafc,#eef2ff);
+        min-height: 100vh;
     }
 
-    .form-control:focus {
-        border-color: #e67e22 !important;
-        box-shadow: 0 0 0 0.25rem rgba(230, 126, 34, 0.2) !important;
+    .login-container {
+        border-radius: 22px;
+        transition: .35s;
+        animation: fadeUp .7s ease;
     }
+
+        .login-container:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 55px rgba(0,0,0,.12) !important;
+        }
+
+    .login-section {
+        position: relative;
+        overflow: hidden;
+    }
+
+        .login-section::before {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: rgba(230,126,34,.05);
+            border-radius: 50%;
+            top: -120px;
+            right: -120px;
+        }
+
+        .login-section::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background: rgba(230,126,34,.04);
+            border-radius: 50%;
+            bottom: -90px;
+            left: -90px;
+        }
+
+    h2 {
+        letter-spacing: .5px;
+    }
+
+    .form-control {
+        height: 52px;
+        border-radius: 10px !important;
+        transition: .25s;
+    }
+
+        .form-control:focus {
+            border-color: #e67e22 !important;
+            box-shadow: 0 0 0 .25rem rgba(230,126,34,.18) !important;
+            transform: translateY(-2px);
+        }
+
+    .form-check-input:checked {
+        background-color: #e67e22;
+        border-color: #e67e22;
+    }
+
+    .btn-login {
+        height: 52px;
+        border: none;
+        color: white;
+        font-weight: 700;
+        border-radius: 10px;
+        letter-spacing: 1px;
+        background: linear-gradient(135deg,#f39c12,#e67e22);
+        transition: .3s;
+    }
+
+        .btn-login:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(230,126,34,.35);
+        }
+
+    .forgot-link,
+    .register-link {
+        text-decoration: none;
+        font-weight: 600;
+        transition: .25s;
+    }
+
+        .forgot-link:hover,
+        .register-link:hover {
+            color: #e67e22 !important;
+        }
+
+    .image-side {
+        background-image: url('https://tse4.mm.bing.net/th/id/OIP.mn14NJkX5NgRkRWY2OeBJAHaNK?cb=thfvnextfalcon&rs=1&pid=ImgDetMain&o=7&rm=3');
+        background-size: cover;
+        background-position: center;
+        overflow: hidden;
+    }
+
+        .image-side::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,.15);
+        }
+
+        .image-side:hover {
+            transform: scale(1.02);
+            transition: 8s;
+        }
+
+    .hero-text {
+        position: absolute;
+        left: 50px;
+        bottom: 50px;
+        color: white;
+        z-index: 2;
+    }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            opacity: .95;
+        }
+
+    @@keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media (max-width:768px) {
+
+        .login-container {
+            margin: 20px !important;
+        }
+
+        .login-section {
+            padding: 30px !important;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+        }
+    }
+
 </style>
 
 @section Scripts {

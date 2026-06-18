@@ -1,0 +1,246 @@
+﻿@page
+@using Microsoft.AspNetCore.Http.Features
+@model TwoFactorAuthenticationModel
+@{
+    ViewData["Title"] = "Bảo mật 2 lớp (2FA)";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+    .two-fa-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border: 1px solid #eef2f5;
+        margin-top: 5px;
+    }
+
+    .card-header-custom {
+        margin-bottom: 25px;
+    }
+
+        .card-header-custom h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .card-header-custom p {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 0;
+        }
+
+    /* Tùy biến lại các khối thông báo Alert mặc định */
+    .alert-custom {
+        border: none;
+        border-radius: 8px;
+        padding: 15px 20px;
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .alert-custom-danger {
+        background-color: #fff5f5;
+        color: #e74c3c;
+        border-left: 4px solid #e74c3c;
+    }
+
+    .alert-custom-warning {
+        background-color: #fffdf0;
+        color: #d35400;
+        border-left: 4px solid #f39c12;
+    }
+
+    .alert-custom a {
+        color: inherit;
+        font-weight: 600;
+        text-decoration: underline;
+    }
+
+    /* Khu vực quản lý trạng thái ứng dụng Authenticator */
+    .authenticator-section {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin-top: 20px;
+        border: 1px dashed #dcdde1;
+    }
+
+        .authenticator-section h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+    /* Nhóm nút bấm hành động */
+    .action-group {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 15px;
+    }
+
+    .btn-2fa {
+        height: 42px;
+        padding: 0 20px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        border: none;
+    }
+
+    .btn-2fa-primary {
+        background-color: #007bff;
+        color: white;
+        box-shadow: 0 4px 10px rgba(0, 123, 255, 0.15);
+    }
+
+        .btn-2fa-primary:hover {
+            background-color: #0069d9;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+    .btn-2fa-secondary {
+        background-color: #6c757d;
+        color: white;
+    }
+
+        .btn-2fa-secondary:hover {
+            background-color: #5a6268;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+    .btn-2fa-danger {
+        background-color: #dc3545;
+        color: white;
+    }
+
+        .btn-2fa-danger:hover {
+            background-color: #c82333;
+            color: white;
+            transform: translateY(-1px);
+        }
+</style>
+
+<div class="two-fa-card">
+    <div class="card-header-custom">
+        <h3><i class="fa fa-key text-primary w3-margin-right"></i> @ViewData["Title"]</h3>
+        <p>Tăng cường bảo mật lớp thứ hai để bảo vệ tài khoản khỏi các nguy cơ xâm nhập trái phép.</p>
+    </div>
+
+    <partial name="_StatusMessage" for="StatusMessage" />
+
+    @{
+        var consentFeature = HttpContext.Features.Get<ITrackingConsentFeature>();
+        @if (consentFeature?.CanTrack ?? true)
+        {
+            @if (Model.Is2faEnabled)
+            {
+                if (Model.RecoveryCodesLeft == 0)
+                {
+                    <div class="alert-custom alert-custom-danger">
+                        <i class="fa fa-times-circle" style="font-size: 1.2rem; margin-top: 2px;"></i>
+                        <div>
+                            <strong>Bạn đã dùng hết mã khôi phục dự phòng!</strong>
+                            <p class="mb-0">Bạn bắt buộc phải <a asp-page="./GenerateRecoveryCodes">Tạo lại bộ mã khôi phục mới</a> trước khi có thể dùng tính năng này để đăng nhập.</p>
+                        </div>
+                    </div>
+                }
+                else if (Model.RecoveryCodesLeft == 1)
+                {
+                    <div class="alert-custom alert-custom-danger">
+                        <i class="fa fa-exclamation-circle" style="font-size: 1.2rem; margin-top: 2px;"></i>
+                        <div>
+                            <strong>Bạn chỉ còn lại duy nhất 1 mã khôi phục!</strong>
+                            <p class="mb-0">Bạn nên thực hiện <a asp-page="./GenerateRecoveryCodes">Khởi tạo lại bộ mã khôi phục mới</a> để tránh rủi ro mất tài khoản.</p>
+                        </div>
+                    </div>
+                }
+                else if (Model.RecoveryCodesLeft <= 3)
+                {
+                    <div class="alert-custom alert-custom-warning">
+                        <i class="fa fa-warning" style="font-size: 1.2rem; margin-top: 2px;"></i>
+                        <div>
+                            <strong>Bạn còn @Model.RecoveryCodesLeft mã khôi phục dự phòng.</strong>
+                            <p class="mb-0">Hệ thống khuyến nghị bạn nên <a asp-page="./GenerateRecoveryCodes">Tạo lại bộ mã khôi phục mới</a> sớm.</p>
+                        </div>
+                    </div>
+                }
+
+                <div class="action-group mb-4">
+                    @if (Model.IsMachineRemembered)
+                    {
+                        <form method="post" style="display: inline-block; margin: 0;">
+                            <button type="submit" class="btn-2fa btn-2fa-secondary">
+                                <i class="fa fa-desktop"></i> Hủy ghi nhớ trình duyệt này
+                            </button>
+                        </form>
+                    }
+                    <a asp-page="./Disable2fa" class="btn-2fa btn-2fa-danger">
+                        <i class="fa fa-ban"></i> Tắt bảo mật 2FA
+                    </a>
+                    <a asp-page="./GenerateRecoveryCodes" class="btn-2fa btn-2fa-primary">
+                        <i class="fa fa-refresh"></i> Reset mã khôi phục
+                    </a>
+                </div>
+            }
+
+            <div class="authenticator-section">
+                <h4><i class="fa fa-mobile" style="font-size: 1.4rem;"></i> Ứng dụng xác thực (Authenticator App)</h4>
+                @if (!Model.HasAuthenticator)
+                {
+                    <p class="text-secondary small mb-3">Tài khoản của bạn chưa liên kết với ứng dụng xác thực nào. Hãy thêm ngay để nhận mã OTP dạng 6 chữ số khi đăng nhập.</p>
+                    <a id="enable-authenticator" asp-page="./EnableAuthenticator" class="btn-2fa btn-2fa-primary">
+                        <i class="fa fa-plus-circle"></i> Thêm ứng dụng xác thực
+                    </a>
+                }
+                else
+                {
+                    <p class="text-success small mb-3"><i class="fa fa-check-circle"></i> Tài khoản đã được liên kết ứng dụng tạo mã OTP thành công.</p>
+                    <div class="action-group">
+                        <a id="enable-authenticator" asp-page="./EnableAuthenticator" class="btn-2fa btn-2fa-primary">
+                            <i class="fa fa-cog"></i> Cấu hình lại ứng dụng
+                        </a>
+                        <a id="reset-authenticator" asp-page="./ResetAuthenticator" class="btn-2fa btn-2fa-secondary">
+                            <i class="fa fa-history"></i> Reset ứng dụng xác thực
+                        </a>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert-custom alert-custom-danger">
+                <i class="fa fa-cookie-bite" style="font-size: 1.2rem; margin-top: 2px;"></i>
+                <div>
+                    <strong>Chưa chấp thuận chính sách quyền riêng tư & Cookie!</strong>
+                    <p class="mb-0">Bạn phải đồng ý với điều khoản sử dụng và chính sách cookie của hệ thống trước khi kích hoạt tính năng bảo mật hai lớp.</p>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

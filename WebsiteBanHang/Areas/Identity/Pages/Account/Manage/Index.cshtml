@@ -1,0 +1,142 @@
+﻿@page
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+    ViewData["ActivePage"] = ManageNavPages.Index;
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<div class="profile-manage-card">
+    <div class="card-header-custom">
+        <h3>
+            <i class="fa fa-user text-primary"></i>
+            @ViewData["Title"]
+        </h3>
+        <p>
+            Quản lý và cập nhật thông tin cá nhân của bạn.
+        </p>
+    </div>
+
+    ```
+    <partial name="_StatusMessage" for="StatusMessage" />
+
+    <form id="profile-form" method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger">
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">
+                Email đăng nhập
+            </label>
+
+            <input asp-for="Username"
+                   class="form-control"
+                   disabled />
+        </div>
+
+        <!-- Họ tên -->
+        <div class="mb-3">
+            <label asp-for="Input.FullName"
+                   class="form-label fw-bold">
+            </label>
+
+            <input asp-for="Input.FullName"
+                   class="form-control" />
+
+            <span asp-validation-for="Input.FullName"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <!-- SĐT -->
+        <div class="mb-3">
+            <label asp-for="Input.PhoneNumber"
+                   class="form-label fw-bold">
+            </label>
+
+            <input asp-for="Input.PhoneNumber"
+                   class="form-control" />
+
+            <span asp-validation-for="Input.PhoneNumber"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <!-- Địa chỉ -->
+        <div class="mb-3">
+            <label asp-for="Input.Address"
+                   class="form-label fw-bold">
+            </label>
+
+            <input asp-for="Input.Address"
+                   class="form-control" />
+
+            <span asp-validation-for="Input.Address"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <!-- Ngày sinh -->
+        <div class="mb-3">
+            <label asp-for="Input.BirthDate"
+                   class="form-label fw-bold">
+            </label>
+
+            <input asp-for="Input.BirthDate"
+                   type="date"
+                   class="form-control" />
+
+            <span asp-validation-for="Input.BirthDate"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <!-- Giới tính -->
+        <div class="mb-3">
+            <label asp-for="Input.Gender"
+                   class="form-label fw-bold">
+            </label>
+
+            <select asp-for="Input.Gender"
+                    class="form-control">
+
+                <option value="">
+                    -- Chọn giới tính --
+                </option>
+
+                <option value="Nam">
+                    Nam
+                </option>
+
+                <option value="Nữ">
+                    Nữ
+                </option>
+
+                <option value="Khác">
+                    Khác
+                </option>
+
+            </select>
+
+            <span asp-validation-for="Input.Gender"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary">
+            Lưu thông tin
+        </button>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

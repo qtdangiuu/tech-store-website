@@ -11,7 +11,6 @@ using WebsiteBanHang.Repositories;
 
 namespace WebsiteBanHang.Controllers
 {
-    [Authorize]
     public class ProductController : Controller
     {
         private readonly IProductRepository _productRepository;
@@ -24,27 +23,65 @@ namespace WebsiteBanHang.Controllers
         }
 
         // 1. HIỂN THỊ DANH SÁCH SẢN PHẨM (Tích hợp tìm kiếm & lọc danh mục 4x1)
-        public async Task<IActionResult> Index(string searchString, int? categoryId)
+        public async Task<IActionResult> Index(
+    string searchString,
+    int? categoryId,
+    string sortOrder,
+    int page = 1)
         {
-            // Lấy toàn bộ danh sách sản phẩm từ Repository
+            const int pageSize = 12;
+
             var products = await _productRepository.GetAllAsync();
 
-            // Thực hiện lọc theo từ khóa tìm kiếm (Tên hoặc Mô tả) nếu có nhập
             if (!string.IsNullOrEmpty(searchString))
             {
-                products = products.Where(p => p.Name.Contains(searchString, StringComparison.OrdinalIgnoreCase)
-                                            || (p.Description != null && p.Description.Contains(searchString, StringComparison.OrdinalIgnoreCase)));
+                products = products.Where(p =>
+                    p.Name.Contains(searchString, StringComparison.OrdinalIgnoreCase)
+                    || (p.Description != null &&
+                        p.Description.Contains(searchString, StringComparison.OrdinalIgnoreCase)));
             }
 
-            // Thực hiện lọc theo Danh mục nếu có chọn
             if (categoryId.HasValue)
             {
-                products = products.Where(p => p.CategoryId == categoryId.Value);
+                products = products.Where(p =>
+                    p.CategoryId == categoryId.Value);
             }
 
-            // Nạp dữ liệu danh mục vào ViewBag để hiển thị lên thanh dropdown trên giao diện
+            switch (sortOrder)
+            {
+                case "price_asc":
+                    products = products.OrderBy(p => p.Price);
+                    break;
+
+                case "price_desc":
+                    products = products.OrderByDescending(p => p.Price);
+                    break;
+
+                case "name":
+                    products = products.OrderBy(p => p.Name);
+                    break;
+            }
+
+            int totalProducts = products.Count();
+
+            products = products
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize);
+
+            ViewBag.CurrentPage = page;
+            ViewBag.TotalPages =
+                (int)Math.Ceiling((double)totalProducts / pageSize);
+
+            ViewBag.TotalProducts = totalProducts;
+
+            ViewBag.SearchString = searchString;
+            ViewBag.CategoryId = categoryId;
+            ViewBag.SortOrder = sortOrder;
+
             var categories = await _categoryRepository.GetAllAsync();
-            ViewBag.Categories = new SelectList(categories, "Id", "Name", categoryId);
+
+            ViewBag.Categories =
+                new SelectList(categories, "Id", "Name", categoryId);
 
             return View(products.ToList());
         }

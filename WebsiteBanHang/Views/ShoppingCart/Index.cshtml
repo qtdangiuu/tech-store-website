@@ -1,0 +1,286 @@
+﻿@model WebsiteBanHang.Models.ShoppingCart
+
+@{
+    ViewData["Title"] = "Giỏ Hàng";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="fw-bold text-success">
+            <i class="bi bi-cart-fill"></i>
+            Giỏ Hàng Của Bạn
+        </h2>
+
+        <a asp-controller="Product"
+               asp-action="Index"
+               class="btn btn-outline-primary">
+
+            <i class="bi bi-arrow-left"></i>
+            Tiếp tục mua sắm
+
+        </a>
+
+    </div>
+
+    @if (Model == null || !Model.Items.Any())
+    {
+        <div class="card shadow-sm border-0">
+
+            <div class="card-body text-center py-5">
+
+                <i class="bi bi-cart-x text-secondary"
+                   style="font-size:80px;"></i>
+
+                <h3 class="mt-3">
+                    Giỏ hàng đang trống
+                </h3>
+
+                <p class="text-muted">
+                    Hãy thêm sản phẩm vào giỏ hàng của bạn.
+                </p>
+
+                <a asp-controller="Product"
+                       asp-action="Index"
+                       class="btn btn-primary">
+
+                    Mua sắm ngay
+
+                </a>
+
+            </div>
+
+        </div>
+    }
+    else
+    {
+        <div class="card shadow border-0">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-dark">
+
+                            <tr>
+                                <th width="120">Hình ảnh</th>
+                                <th>Sản phẩm</th>
+                                <th width="180">Đơn giá</th>
+                                <th width="180">Số lượng</th>
+                                <th width="180">Thành tiền</th>
+                                <th width="120">Thao tác</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in Model.Items)
+                            {
+                                <tr data-price="@item.Price">
+
+                                    <td>
+                                        <img src="@item.ImageUrl"
+                                             alt="@item.Name"
+                                             class="img-fluid rounded border"
+                                             style="height:90px;width:90px;object-fit:contain;" />
+                                    </td>
+
+                                    <td>
+                                        <h6 class="fw-bold mb-1">
+                                            @item.Name
+                                        </h6>
+                                    </td>
+
+                                    <td>
+                                        <span class="fw-bold text-primary">
+                                            @item.Price.ToString("#,##0") VNĐ
+                                        </span>
+                                    </td>
+
+                                    <td>
+
+                                        <div class="input-group"
+                                             style="width:140px;">
+
+                                            <button type="button"
+                                                    class="btn btn-outline-secondary btn-minus"
+                                                    data-id="@item.ProductId">
+
+                                                <i class="bi bi-dash-lg"></i>
+
+                                            </button>
+
+                                            <input type="text"
+                                                   readonly
+                                                   value="@item.Quantity"
+                                                   class="form-control text-center quantity-input"
+                                                   data-id="@item.ProductId" />
+
+                                            <button type="button"
+                                                    class="btn btn-outline-secondary btn-plus"
+                                                    data-id="@item.ProductId">
+
+                                                <i class="bi bi-plus-lg"></i>
+
+                                            </button>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td id="line-total-@item.ProductId">
+
+                                        @((item.Price * item.Quantity).ToString("#,##0")) VNĐ
+
+                                    </td>
+
+                                    <td>
+
+                                        <a asp-action="RemoveFromCart"
+                                               asp-route-productId="@item.ProductId"
+                                               class="btn btn-danger btn-sm">
+
+                                            <i class="bi bi-trash"></i>
+
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                        <tfoot>
+
+                            <tr class="table-light">
+
+                                <td colspan="4"
+                                    class="text-end fw-bold fs-5">
+
+                                    Tổng cộng:
+
+                                </td>
+
+                                <td colspan="2"
+                                    id="cart-total"
+                                    class="text-danger fw-bold fs-4">
+
+                                    @Model.TotalPrice.ToString("#,##0") VNĐ
+
+                                </td>
+
+                            </tr>
+
+                        </tfoot>
+
+                    </table>
+
+                </div>
+
+                <hr />
+
+                <div class="d-flex justify-content-between">
+
+                    <a asp-action="ClearCart"
+                           class="btn btn-outline-danger">
+
+                        <i class="bi bi-trash3-fill"></i>
+                        Xóa Toàn Bộ Giỏ Hàng
+
+                    </a>
+
+                    <a asp-action="Checkout"
+                           class="btn btn-success">
+
+                        <i class="bi bi-credit-card-fill"></i>
+                        Đặt hàng
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+@section Scripts
+{
+    <script>
+
+        function formatCurrency(number)
+        {
+            return Number(number).toLocaleString('vi-VN');
+        }
+
+        function updateCart(productId, quantity)
+        {
+            $.ajax({
+                url: '/ShoppingCart/UpdateQuantity',
+                type: 'POST',
+                data: {
+                    productId: productId,
+                    quantity: quantity
+                },
+                success: function (response)
+                {
+                    if (response.success)
+                    {
+                        let row = $('input[data-id="' + productId + '"]').closest('tr');
+
+                        let price = parseFloat(row.data('price'));
+
+                        let lineTotal = price * quantity;
+
+                        $('#line-total-' + productId)
+                            .text(formatCurrency(lineTotal) + ' VNĐ');
+
+                        $('#cart-total')
+                            .text(formatCurrency(response.cartTotal) + ' VNĐ');
+                    }
+                }
+            });
+        }
+
+        $(document).on('click', '.btn-plus', function ()
+        {
+            let id = $(this).data('id');
+
+            let input = $('input[data-id="' + id + '"]');
+
+            let quantity = parseInt(input.val());
+
+            quantity++;
+
+            input.val(quantity);
+
+            updateCart(id, quantity);
+        });
+
+        $(document).on('click', '.btn-minus', function ()
+        {
+            let id = $(this).data('id');
+
+            let input = $('input[data-id="' + id + '"]');
+
+            let quantity = parseInt(input.val());
+
+            if (quantity > 1)
+            {
+                quantity--;
+
+                input.val(quantity);
+
+                updateCart(id, quantity);
+            }
+        });
+
+    </script>
+}

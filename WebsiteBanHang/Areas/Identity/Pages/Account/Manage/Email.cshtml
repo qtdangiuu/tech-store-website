@@ -1,0 +1,205 @@
+﻿@page
+@model EmailModel
+@{
+    ViewData["Title"] = "Quản lý địa chỉ Email";
+    ViewData["ActivePage"] = ManageNavPages.Email;
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+    .email-manage-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border: 1px solid #eef2f5;
+        margin-top: 5px;
+    }
+
+    .card-header-custom {
+        margin-bottom: 25px;
+    }
+
+        .card-header-custom h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .card-header-custom p {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 0;
+        }
+
+    /* Khối bọc ô nhập liệu và biểu tượng cố định bên trái */
+    .input-group-custom {
+        position: relative;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+    }
+
+        .input-group-custom i.input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #95a5a6;
+            z-index: 10;
+            transition: color 0.2s ease;
+        }
+
+        .input-group-custom .form-control {
+            padding-left: 45px;
+            height: 52px;
+            border-radius: 8px !important;
+            border: 1px solid #dcdde1;
+            font-size: 0.95rem;
+            transition: all 0.2s ease-in-out;
+            width: 100%;
+        }
+
+            .input-group-custom .form-control:focus {
+                border-color: #007bff;
+                box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+                background-color: #fff;
+            }
+
+                .input-group-custom .form-control:focus + i.input-icon {
+                    color: #007bff;
+                }
+
+    /* Badge trạng thái xác thực tích hợp bên trong ô input disabled */
+    .badge-status-inside {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        font-size: 0.85rem;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+
+    /* Thiết kế nút gửi email xác thực nằm gọn dưới ô input */
+    .btn-verify-link {
+        display: inline-block;
+        margin-top: 8px;
+        font-size: 0.85rem;
+        color: #e67e22;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.2s;
+        padding: 0;
+    }
+
+        .btn-verify-link:hover {
+            color: #d35400;
+            text-decoration: underline;
+        }
+
+    .text-danger-custom {
+        font-size: 0.85rem;
+        margin-top: 5px;
+        display: block;
+        font-weight: 500;
+    }
+
+    /* Nút bấm cập nhật chính */
+    .btn-upgrade {
+        height: 48px;
+        background-color: #007bff;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #ffffff;
+        transition: all 0.2s ease-in-out;
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+    }
+
+        .btn-upgrade:hover {
+            background-color: #0069d9;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(0, 123, 255, 0.3);
+        }
+</style>
+
+<div class="email-manage-card">
+    <div class="card-header-custom">
+        <h3><i class="fa fa-envelope text-primary w3-margin-right"></i> @ViewData["Title"]</h3>
+        <p>Quản lý địa chỉ email nhận thông tin hóa đơn và khôi phục tài khoản mua hàng.</p>
+    </div>
+
+    <partial name="_StatusMessage" for="StatusMessage" />
+
+    <div class="row">
+        <div class="col-xl-8 col-lg-10">
+            <form id="email-form" method="post">
+                <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+
+                <div class="form-group mb-3">
+                    <label class="form-label fw-bold text-secondary mb-2" style="font-size: 0.9rem;">Email hiện tại</label>
+                    <div class="input-group-custom">
+                        <i class="fa fa-envelope-open input-icon"></i>
+                        <input asp-for="Email" class="form-control" style="background-color: #f8f9fa; cursor: not-allowed;" placeholder="Chưa cấu hình địa chỉ Email." disabled />
+                        
+                        @if (Model.IsEmailConfirmed)
+                        {
+                            <span class="badge-status-inside bg-success text-white">
+                                <i class="fa fa-check-circle"></i> Đã xác thực
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge-status-inside bg-warning text-dark">
+                                <i class="fa fa-exclamation-circle"></i> Chưa xác thực
+                            </span>
+                        }
+                    </div>
+
+                    @if (!Model.IsEmailConfirmed)
+                    {
+                        <button id="email-verification" type="submit" asp-page-handler="SendVerificationEmail" class="btn btn-link btn-verify-link">
+                            <i class="fa fa-paper-plane"></i> Gửi lại email xác thực tài khoản
+                        </button>
+                    }
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="form-label fw-bold text-secondary mb-2" style="font-size: 0.9rem;">Địa chỉ Email mới</label>
+                    <div class="input-group-custom">
+                        <i class="fa fa-pencil-square-o input-icon"></i>
+                        <input asp-for="Input.NewEmail" class="form-control" autocomplete="email" aria-required="true" placeholder="Nhập địa chỉ email mới cần thay đổi" />
+                    </div>
+                    <span asp-validation-for="Input.NewEmail" class="text-danger text-danger-custom"></span>
+                </div>
+
+                <button id="change-email-button" type="submit" asp-page-handler="ChangeEmail" class="w-100 btn btn-upgrade">
+                    <i class="fa fa-refresh fa-spin w3-margin-right d-none" id="loading-icon"></i> Lưu thay đổi Email
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // Hiệu ứng quay icon chờ xử lý khi bấm nút thay đổi
+        document.getElementById('email-form').addEventListener('submit', function (e) {
+            // Kiểm tra nếu hành động bấm nút là đổi email (không phải nút verify) và form hợp lệ
+            if (document.activeElement.id === 'change-email-button' && $(this).valid()) {
+                var icon = document.getElementById('loading-icon');
+                if (icon) {
+                    icon.classList.remove('d-none');
+                }
+            }
+        });
+    </script>
+}

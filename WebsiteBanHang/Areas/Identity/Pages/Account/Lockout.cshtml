@@ -1,0 +1,137 @@
+﻿@page
+@model LockoutModel
+@{
+    ViewData["Title"] = "Tài khoản bị khóa";
+}
+
+<div class="lockout-page">
+    <div class="lockout-card">
+
+        <div class="lockout-icon">
+            <i class="bi bi-shield-lock-fill"></i>
+        </div>
+
+        <h2 class="title">Tài Khoản Tạm Thời Bị Khóa</h2>
+
+        <p class="description">
+            Hệ thống đã phát hiện quá nhiều lần đăng nhập không thành công.
+            Để đảm bảo an toàn, tài khoản của bạn đã bị khóa tạm thời.
+        </p>
+
+        <div class="warning-box">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            Vui lòng thử lại sau hoặc liên hệ quản trị viên nếu cần hỗ trợ.
+        </div>
+
+        <a asp-page="./Login" class="btn-back">
+            <i class="bi bi-arrow-left me-2"></i>
+            Quay Lại Đăng Nhập
+        </a>
+
+    </div>
+</div>
+
+<style>
+    main {
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .lockout-page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+        background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+    }
+
+    .lockout-card {
+        width: 100%;
+        max-width: 550px;
+        background: rgba(255,255,255,.96);
+        border-radius: 24px;
+        padding: 45px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0,0,0,.25);
+        animation: fadeUp .5s ease;
+    }
+
+    .lockout-icon {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 25px;
+        border-radius: 50%;
+        background: linear-gradient(135deg,#dc2626,#ef4444);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 25px rgba(239,68,68,.35);
+    }
+
+        .lockout-icon i {
+            color: white;
+            font-size: 3rem;
+        }
+
+    .title {
+        color: #dc2626;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .description {
+        color: #64748b;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+
+    .warning-box {
+        background: #fef2f2;
+        border-left: 4px solid #dc2626;
+        color: #991b1b;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: left;
+        margin-bottom: 30px;
+    }
+
+    .btn-back {
+        display: inline-block;
+        text-decoration: none;
+        background: linear-gradient(135deg,#f39c12,#e67e22);
+        color: white;
+        padding: 14px 30px;
+        border-radius: 12px;
+        font-weight: 700;
+        transition: .3s;
+    }
+
+        .btn-back:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(230,126,34,.35);
+        }
+
+    @@keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .lockout-card {
+            padding: 30px 20px;
+        }
+
+        .title {
+            font-size: 1.6rem;
+        }
+    }
+</style>

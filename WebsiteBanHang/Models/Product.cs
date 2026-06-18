@@ -15,7 +15,7 @@ namespace WebsiteBanHang.Models
         [Required(ErrorMessage = "Tên sản phẩm là bắt buộc")]
         [StringLength(100, ErrorMessage = "Tên sản phẩm không được vượt quá 100 ký tự")]
         [DisplayName("Tên sản phẩm")]
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
 
         // Đã sửa lại khoảng giá rộng hơn để phù hợp với giá tiền VNĐ của đồ công nghệ
         [Range(1000, (double)decimal.MaxValue, ErrorMessage = "Giá sản phẩm phải lớn hơn 1,000 VNĐ")]
@@ -37,5 +37,6 @@ namespace WebsiteBanHang.Models
 
         [DisplayName("Danh mục")]
         public Category? Category { get; set; }
+        public List<OrderDetail>? OrderDetails { get; set; }
     }
 }

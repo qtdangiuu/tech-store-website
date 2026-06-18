@@ -8,7 +8,7 @@ using WebsiteBanHang.Repositories;
 
 namespace WebsiteBanHang.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     public class CategoryController : Controller
     {
         private readonly ICategoryRepository _categoryRepository;

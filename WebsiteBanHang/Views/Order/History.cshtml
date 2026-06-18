@@ -1,0 +1,130 @@
+﻿@model IEnumerable<WebsiteBanHang.Models.Order>
+
+@{
+    ViewData["Title"] = "Lịch Sử Mua Hàng";
+}
+
+<div class="container mt-4">
+
+    ```
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-clock-history"></i>
+                Lịch Sử Mua Hàng
+            </h4>
+        </div>
+
+        <div class="card-body">
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info text-center">
+                    <i class="bi bi-cart-x fs-4"></i>
+                    <br />
+                    Bạn chưa có đơn hàng nào.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+                                <th>Mã đơn</th>
+                                <th>Ngày đặt</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                                <th class="text-center">Thao tác</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <strong>#@item.Id</strong>
+                                    </td>
+
+                                    <td>
+                                        @item.OrderDate.ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+
+                                    <td class="text-danger fw-bold">
+                                        @item.TotalPrice.ToString("#,##0") VNĐ
+                                    </td>
+
+                                    <td>
+
+                                        @switch (item.Status)
+                                        {
+                                            case OrderStatus.Pending:
+                                                <span class="badge bg-warning text-dark">
+                                                    Chờ xử lý
+                                                </span>
+                                                break;
+
+                                            case OrderStatus.Processing:
+                                                <span class="badge bg-info">
+                                                    Đang xử lý
+                                                </span>
+                                                break;
+
+                                            case OrderStatus.Shipping:
+                                                <span class="badge bg-primary">
+                                                    Đang giao
+                                                </span>
+                                                break;
+
+                                            case OrderStatus.Completed:
+                                                <span class="badge bg-success">
+                                                    Hoàn thành
+                                                </span>
+                                                break;
+
+                                            case OrderStatus.Cancelled:
+                                                <span class="badge bg-danger">
+                                                    Đã hủy
+                                                </span>
+                                                break;
+                                        }
+
+                                    </td>
+
+                                    <td class="text-center">
+
+                                        <a asp-action="Details"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-outline-primary btn-sm">
+
+                                            <i class="bi bi-eye"></i>
+                                            Chi tiết
+
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+    ```
+
+</div>

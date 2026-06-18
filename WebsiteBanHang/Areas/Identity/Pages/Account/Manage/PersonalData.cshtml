@@ -1,0 +1,127 @@
+﻿@page
+@model PersonalDataModel
+@{
+    ViewData["Title"] = "Dữ liệu cá nhân";
+    ViewData["ActivePage"] = ManageNavPages.PersonalData;
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+    .personal-data-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border: 1px solid #eef2f5;
+        margin-top: 5px;
+    }
+
+    .card-header-custom {
+        margin-bottom: 25px;
+    }
+
+        .card-header-custom h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .card-header-custom p {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 0;
+        }
+
+    .alert-warning-custom {
+        background-color: #fff5f5;
+        border-left: 4px solid #e74c3c;
+        padding: 15px;
+        border-radius: 4px;
+        margin-bottom: 25px;
+        color: #c0392b;
+        font-size: 0.9rem;
+    }
+
+    .action-box {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+
+    .btn-custom {
+        height: 46px;
+        padding: 0 25px;
+        border-radius: 8px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .btn-download-custom {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
+    }
+
+        .btn-download-custom:hover {
+            background-color: #0069d9;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+    .btn-delete-custom {
+        background-color: #dc3545;
+        color: white;
+        box-shadow: 0 4px 12px rgba(220, 53, 69, 0.15);
+    }
+
+        .btn-delete-custom:hover {
+            background-color: #c82333;
+            color: white;
+            transform: translateY(-1px);
+        }
+</style>
+
+<div class="personal-data-card">
+    <div class="card-header-custom">
+        <h3><i class="fa fa-database text-primary w3-margin-right"></i> @ViewData["Title"]</h3>
+        <p>Quản lý các thông tin riêng tư cá nhân mà bạn đã cung cấp cho hệ thống của chúng tôi.</p>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-9 col-lg-11">
+            <p style="color: #555; font-size: 0.95rem; line-height: 1.6;">
+                Tài khoản của bạn chứa các dữ liệu cá nhân cơ bản do bạn tự nguyện cung cấp.
+                Trang này cho phép bạn chủ động tải về bản sao lưu trữ hoặc yêu cầu xóa bỏ hoàn toàn dữ liệu đó.
+            </p>
+
+            <div class="alert-warning-custom">
+                <i class="fa fa-exclamation-triangle w3-margin-right"></i>
+                <strong>Lưu ý đặc biệt nguy hiểm:</strong> Hành động xóa dữ liệu này sẽ hủy kích hoạt và xóa vĩnh viễn tài khoản của bạn trên hệ thống <strong>HIRA TECH</strong>. Mọi lịch sử đơn hàng, thông tin tích điểm sẽ mất sạch và KHÔNG THỂ khôi phục lại dưới bất kỳ hình thức nào.
+            </div>
+
+            <div class="action-box">
+                <form id="download-data" asp-page="DownloadPersonalData" method="post" style="margin: 0;">
+                    <button class="btn-custom btn-download-custom" type="submit">
+                        <i class="fa fa-download w3-margin-right"></i> Tải về file dữ liệu (.JSON)
+                    </button>
+                </form>
+
+                <a id="delete" asp-page="DeletePersonalData" class="btn-custom btn-delete-custom">
+                    <i class="fa fa-trash w3-margin-right"></i> Xóa vĩnh viễn tài khoản
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
