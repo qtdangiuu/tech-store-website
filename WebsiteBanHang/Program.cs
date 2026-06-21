@@ -5,7 +5,6 @@ using WebsiteBanHang.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Session
 builder.Services.AddDistributedMemoryCache();
 
 builder.Services.AddSession(options =>
@@ -15,10 +14,8 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true;
 });
 
-// MVC
 builder.Services.AddControllersWithViews();
 
-// Database
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -37,16 +34,13 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 .AddDefaultTokenProviders()
 .AddDefaultUI();
 
-// Razor Pages
 builder.Services.AddRazorPages();
 
-// Repository
 builder.Services.AddScoped<IProductRepository, EFProductRepository>();
 builder.Services.AddScoped<ICategoryRepository, EFCategoryRepository>();
 
 var app = builder.Build();
 
-// Middleware
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -58,7 +52,6 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-// Session
 app.UseSession();
 
 app.UseAuthentication();

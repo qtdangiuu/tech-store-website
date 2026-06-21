@@ -4,7 +4,6 @@ namespace WebsiteBanHang.Extensions
 {
     public static class SessionExtensions
     {
-        // Lưu object vào Session dưới dạng JSON
         public static void SetObjectAsJson(
             this ISession session,
             string key,
@@ -15,7 +14,6 @@ namespace WebsiteBanHang.Extensions
                 JsonSerializer.Serialize(value));
         }
 
-        // Lấy object từ Session
         public static T? GetObjectFromJson<T>(
             this ISession session,
             string key)

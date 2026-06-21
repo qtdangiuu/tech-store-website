@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore; // ◄ BẮT BUỘC PHẢI THÊM DÒNG NÀY
+﻿using Microsoft.EntityFrameworkCore; 
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using WebsiteBanHang.Models;
@@ -16,7 +16,6 @@ namespace WebsiteBanHang.Repositories
 
         public async Task<IEnumerable<Category>> GetAllAsync()
         {
-            // Sẽ hết lỗi sau khi thêm using Microsoft.EntityFrameworkCore;
             return await _context.Categories.ToListAsync();
         }
 

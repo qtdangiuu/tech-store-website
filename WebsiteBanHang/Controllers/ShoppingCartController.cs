@@ -23,10 +23,6 @@ namespace WebsiteBanHang.Controllers
             _context = context;
             _userManager = userManager;
         }
-
-        // ==========================
-        // HIỂN THỊ GIỎ HÀNG
-        // ==========================
         public IActionResult Index()
         {
             var cart = HttpContext.Session
@@ -36,9 +32,6 @@ namespace WebsiteBanHang.Controllers
             return View(cart);
         }
 
-        // ==========================
-        // THÊM SẢN PHẨM
-        // ==========================
         public async Task<IActionResult> AddToCart(
         int productId,
         int quantity = 1)
@@ -78,9 +71,6 @@ if (product == null)
 }
 
 
-        // ==========================
-        // CẬP NHẬT SỐ LƯỢNG (AJAX)
-        // ==========================
         [HttpPost]
         public IActionResult UpdateQuantity(
             int productId,
@@ -118,9 +108,6 @@ if (product == null)
             });
         }
 
-        // ==========================
-        // XÓA 1 SẢN PHẨM
-        // ==========================
         public IActionResult RemoveFromCart(int productId)
         {
             var cart = HttpContext.Session
@@ -137,9 +124,6 @@ if (product == null)
             return RedirectToAction(nameof(Index));
         }
 
-        // ==========================
-        // XÓA TOÀN BỘ GIỎ HÀNG
-        // ==========================
         public IActionResult ClearCart()
         {
             HttpContext.Session.Remove("Cart");
@@ -147,9 +131,6 @@ if (product == null)
             return RedirectToAction(nameof(Index));
         }
 
-        // ==========================
-        // TRANG THANH TOÁN
-        // ==========================
         [HttpGet]
         public async Task<IActionResult> Checkout()
         {
@@ -176,9 +157,7 @@ if (product == null)
             return View(order);
 
         }
-        // ==========================
-        // XỬ LÝ ĐẶT HÀNG
-        // ==========================
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Checkout(Order order)
@@ -228,9 +207,6 @@ if (product == null)
                 new { id = order.Id });
         }
 
-        // ==========================
-        // ĐẶT HÀNG THÀNH CÔNG
-        // ==========================
         [HttpGet]
         public IActionResult OrderCompleted(int id)
         {
@@ -239,9 +215,6 @@ if (product == null)
             return View();
         }
 
-        // ==========================
-        // LẤY SỐ SP TRONG GIỎ
-        // ==========================
         [HttpGet]
         [AllowAnonymous]
         public IActionResult GetCartCount()

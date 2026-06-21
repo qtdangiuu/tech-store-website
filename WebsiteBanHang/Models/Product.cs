@@ -17,18 +17,16 @@ namespace WebsiteBanHang.Models
         [DisplayName("Tên sản phẩm")]
         public string Name { get; set; } = string.Empty;
 
-        // Đã sửa lại khoảng giá rộng hơn để phù hợp với giá tiền VNĐ của đồ công nghệ
         [Range(1000, (double)decimal.MaxValue, ErrorMessage = "Giá sản phẩm phải lớn hơn 1,000 VNĐ")]
         [DisplayName("Giá bán")]
         public decimal Price { get; set; }
 
         [DisplayName("Mô tả")]
-        public string? Description { get; set; } // Thêm dấu ? để cho phép null nếu không nhập mô tả
+        public string? Description { get; set; } 
 
         [DisplayName("Hình ảnh")]
         public string? ImageUrl { get; set; }
 
-        // Phục vụ cho tính năng Album nhiều ảnh sản phẩm (Rất tốt!)
         public List<ProductImage>? Images { get; set; }
 
         [ForeignKey("Category")]

@@ -13,20 +13,17 @@ namespace WebsiteBanHang.Controllers
     {
         private readonly ICategoryRepository _categoryRepository;
 
-        // Tiêm ICategoryRepository vào Controller qua Constructor
         public CategoryController(ICategoryRepository categoryRepository)
         {
             _categoryRepository = categoryRepository;
         }
 
-        // 1. HIỂN THỊ DANH SÁCH DANH MỤC (Index)
         public async Task<IActionResult> Index()
         {
             var categories = await _categoryRepository.GetAllAsync();
             return View(categories);
         }
 
-        // 2. XEM CHI TIẾT DANH MỤC (Details)
         public async Task<IActionResult> Details(int id)
         {
             var category = await _categoryRepository.GetByIdAsync(id);
@@ -37,20 +34,17 @@ namespace WebsiteBanHang.Controllers
             return View(category);
         }
 
-        // 3. HIỂN THỊ FORM THÊM DANH MỤC MỚI (Create - GET)
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create()
         {
             return View();
         }
 
-        // 4. XỬ LÝ THÊM DANH MỤC MỚI (Create - POST) - ĐÃ FIX LỖI
         [HttpPost]
         [HttpPost, Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Category category)
         {
-            // Loại bỏ xác thực danh sách sản phẩm con để ModelState không bị False
             ModelState.Remove("Products");
 
             if (ModelState.IsValid)
@@ -61,7 +55,6 @@ namespace WebsiteBanHang.Controllers
             return View(category);
         }
 
-        // 5. HIỂN THỊ FORM CẬP NHẬT DANH MỤC (Edit - GET)
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id)
         {
@@ -73,7 +66,6 @@ namespace WebsiteBanHang.Controllers
             return View(category);
         }
 
-        // 6. XỬ LÝ CẬP NHẬT DANH MỤC (Edit - POST) - ĐÃ FIX LỖI
         [HttpPost]
         [HttpPost, Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
@@ -84,7 +76,6 @@ namespace WebsiteBanHang.Controllers
                 return NotFound();
             }
 
-            // Loại bỏ xác thực danh sách sản phẩm con tương tự như khi Create
             ModelState.Remove("Products");
 
             if (ModelState.IsValid)
@@ -95,7 +86,6 @@ namespace WebsiteBanHang.Controllers
                 }
                 catch (Exception)
                 {
-                    // Xử lý ngoại lệ nếu danh mục không tồn tại trong DB
                     return NotFound();
                 }
                 return RedirectToAction(nameof(Index));
@@ -103,7 +93,6 @@ namespace WebsiteBanHang.Controllers
             return View(category);
         }
 
-        // 7. HIỂN THỊ FORM XÁC NHẬN XÓA DANH MỤC (Delete - GET)
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
@@ -115,7 +104,6 @@ namespace WebsiteBanHang.Controllers
             return View(category);
         }
 
-        // 8. XỬ LÝ XÓA DANH MỤC THỰC TẾ (Delete - POST)
         [HttpPost, ActionName("Delete"), Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)

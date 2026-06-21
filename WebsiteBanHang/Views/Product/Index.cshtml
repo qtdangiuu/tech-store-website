@@ -337,27 +337,23 @@
 
     <script>
         $(document).ready(function () {
-        // Lắng nghe sự kiện click chuột vào nút bấm có class .btn-delete-ajax
         $('.btn-delete-ajax').click(function () {
         var productId = $(this).data('id');
         var productName = $(this).data('name');
                 
-        // Lấy Token chống giả mạo Request để bảo mật dữ liệu POST của hệ thống
         var token = $('input[name="__RequestVerificationToken"]').val();
 
-        // Hiển thị hộp thoại SweetAlert2 xác nhận
         Swal.fire({
         title: 'Xác nhận xóa?',
         text: 'Bạn có chắc chắn muốn xóa sản phẩm "' + productName + '" không? Hành động này không thể hoàn tác!',
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#e67e22', // Màu cam đất đồng bộ chuỗi giao diện Identity của bạn
+        confirmButtonColor: '#e67e22',
         cancelButtonColor: '#6c757d',
         confirmButtonText: 'Đồng ý, Xóa ngay!',
         cancelButtonText: 'Hủy bỏ'
         }).then((result) => {
         if (result.isConfirmed) {
-        // Kích hoạt gửi dữ liệu ngầm Ajax lên ProductController
         $.ajax({
         url: '/Product/Delete/' + productId,
         type: 'POST',
@@ -367,7 +363,6 @@
         },
         success: function (response) {
         if (response.success) {
-        // Thông báo popup xóa thành công biến mất nhanh
         Swal.fire({
         title: 'Đã xóa!',
         text: response.message,
@@ -376,11 +371,9 @@
         showConfirmButton: false
         });
 
-        // Hiệu ứng mờ dần (FadeOut) rồi xóa hẳn thẻ HTML Card đó ra khỏi giao diện
         $('#product-card-' + productId).fadeOut(500, function() {
         $(this).remove();
-                                        
-        // Nếu xóa sản phẩm cuối cùng trên trang, F5 lại để hiển thị màn hình trống dữ liệu
+
         if ($('.btn-delete-ajax').length === 0) {
         location.reload();
         }

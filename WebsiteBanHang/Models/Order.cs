@@ -22,7 +22,6 @@ namespace WebsiteBanHang.Models
 
         public string? Notes { get; set; }
 
-        // Trạng thái đơn hàng
         public OrderStatus Status { get; set; }
             = OrderStatus.Pending;
 

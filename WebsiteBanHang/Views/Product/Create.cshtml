@@ -85,18 +85,14 @@
     }
 
     <script>
-        // 1. JS định dạng tiền tệ tự động thêm dấu chấm khi người dùng gõ
         const priceDisplay = document.getElementById('priceDisplay');
         const priceHidden = document.getElementById('priceHidden');
 
         priceDisplay.addEventListener('input', function (e) {
-            // Lấy chuỗi chỉ gồm số, loại bỏ các ký tự khác
             let value = this.value.replace(/\D/g, '');
-            
-            // Nếu có giá trị số, gán giá trị thuần số vào thẻ hidden để lưu database
+
             if (value) {
                 priceHidden.value = value;
-                // Chuyển đổi định dạng chuỗi thành số có dấu chấm phân cách hàng nghìn (Việt Nam)
                 this.value = parseInt(value).toLocaleString('vi-VN');
             } else {
                 priceHidden.value = '';
@@ -104,15 +100,12 @@
             }
         });
 
-        // Chỉ cho phép nhập số vào ô hiển thị giá
         priceDisplay.addEventListener('keypress', function (e) {
             if (e.which < 48 || e.which > 57) {
                 e.preventDefault();
             }
         });
 
-
-        // 2. JS xử lý hiển thị ảnh tức thì ngay khi chọn file
         document.getElementById('imageInput').addEventListener('change', function (event) {
             const file = event.target.files[0];
             if (file) {
